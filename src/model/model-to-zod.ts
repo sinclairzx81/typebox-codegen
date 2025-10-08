@@ -141,7 +141,7 @@ export namespace ModelToZod {
       if (key === `^(0|[1-9][0-9]*)$`) {
         return `z.record(z.number(), ${type})`
       } else {
-        return `z.record(${type})`
+        return `z.record(z.string(), ${type})`
       }
     }
     throw Error(`Unreachable`)
