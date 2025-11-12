@@ -62,13 +62,15 @@ export namespace JsDoc {
       return yield* ParseContent(rest)
     }
     for (let i = 0; i < content.length; i++) {
-      if (content[i] === '\n' || content[i] === '-') {
+      if (content[i] === '\n' || (content[i] === '-' && i > 0)) {
         const value = content.slice(0, i).trim()
         const rest = content.slice(i)
         yield [key, Decode(value)]
         return yield* ParseContent(rest)
       }
     }
+    // If we reach the end without finding a delimiter, yield the entire content
+    yield [key, Decode(content.trim())]
   }
   function* ParseKey(content: string): IterableIterator<[string, any]> {
     for (let i = 1; i < content.length; i++) {

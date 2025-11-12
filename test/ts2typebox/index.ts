@@ -575,5 +575,47 @@ describe('ts2typebox - Typescript to Typebox', () => {
         `
       expectEqualIgnoreFormatting(generatedTypebox, expectedResult)
     })
+    test('negative numbers in jsdoc tags', () => {
+      const generatedTypebox = TypeScriptToTypeBox.Generate(`
+        /**
+         * @minimum -10
+         * @maximum -5
+         * @default -7
+         */
+        type T = number;
+        `)
+      const expectedResult = `
+        import { Type, Static } from "@sinclair/typebox";
+
+        type T = Static<typeof T>;
+        const T = Type.Number({ minimum: -10, maximum: -5, default: -7 });
+        `
+      expectEqualIgnoreFormatting(generatedTypebox, expectedResult)
+    })
+    test('negative numbers with description and dash comment', () => {
+      const generatedTypebox = TypeScriptToTypeBox.Generate(`
+        type T = {
+          /**
+           * @minimum -10
+           * @maximum -5
+           * @description "A negative range" - this is a comment
+           */
+          value: number;
+        }
+        `)
+      const expectedResult = `
+        import { Type, Static } from "@sinclair/typebox";
+
+        type T = Static<typeof T>;
+        const T = Type.Object({
+          value: Type.Number({
+            minimum: -10,
+            maximum: -5,
+            description: "A negative range",
+          }),
+        });
+        `
+      expectEqualIgnoreFormatting(generatedTypebox, expectedResult)
+    })
   })
 })
