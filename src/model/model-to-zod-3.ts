@@ -30,9 +30,9 @@ import { TypeBoxModel } from './model'
 import * as Types from '@sinclair/typebox'
 
 // --------------------------------------------------------------------------
-// ModelToZod
+// ModelToZod3
 // --------------------------------------------------------------------------
-export namespace ModelToZod {
+export namespace ModelToZod3 {
   function IsDefined<T = any>(value: unknown): value is T {
     return value !== undefined
   }
@@ -120,7 +120,7 @@ export namespace ModelToZod {
       const property = PropertyEncoder.Encode(key)
       // prettier-ignore
       return (
-        readonly && optional ? `${property}: ${Visit(value)}.readonly().optional()` : 
+        readonly && optional ? `${property}: ${Visit(value)}.readonly().optional()` :
         readonly ? `${property}: ${Visit(value)}.readonly()` :
         optional ? `${property}: ${Visit(value)}.optional()` :
         `${property}: ${Visit(value)}`
